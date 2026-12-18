@@ -1,0 +1,25 @@
+{
+  "name": "Gastómetro",
+  "short_name": "Gastómetro",
+  "description": "¿Dónde se fue la guita? Control de gastos personales.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2f4858",
+  "theme_color": "#2f4858",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
