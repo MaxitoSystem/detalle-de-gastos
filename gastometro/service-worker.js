@@ -15,7 +15,7 @@
    4. Dirección exacta: si la app se abre como ".../gastometro/" o con algo
       agregado al final ("?..."), igual encuentra su copia guardada. */
 
-const CACHE_NAME = 'gastometro-cache-v7';
+const CACHE_NAME = 'gastometro-cache-v8';
 const URL_CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 
 const ARCHIVOS_APP = [
@@ -23,7 +23,9 @@ const ARCHIVOS_APP = [
   './index.html',
   './manifest.json',
   './icono-192.png',
-  './icono-512.png'
+  './icono-512.png',
+  './icono-maskable-192.png',
+  './icono-maskable-512.png'
 ];
 
 // Al instalar: guarda una primera copia de los archivos de la app y de Chart.js.
