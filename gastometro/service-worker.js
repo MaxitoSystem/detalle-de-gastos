@@ -15,24 +15,25 @@
    4. Dirección exacta: si la app se abre como ".../gastometro/" o con algo
       agregado al final ("?..."), igual encuentra su copia guardada. */
 
-const CACHE_NAME = 'gastometro-cache-v8';
+const CACHE_NAME = 'gastometro-cache-v9';
 const URL_CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 
 const ARCHIVOS_APP = [
   './',
   './index.html',
   './manifest.json',
-  './icono-192.png',
-  './icono-512.png',
-  './icono-maskable-192.png',
-  './icono-maskable-512.png'
+  './gastometro-192.png',
+  './gastometro-512.png',
+  './gastometro-android-192.png',
+  './gastometro-android-512.png'
 ];
 
 // Al instalar: guarda una primera copia de los archivos de la app y de Chart.js.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(ARCHIVOS_APP);
+    // 'reload': baja siempre lo publicado, no una copia vieja del navegador
+    await cache.addAll(ARCHIVOS_APP.map((u) => new Request(u, { cache: 'reload' })));
     try {
       const r = await fetch(URL_CHART, { mode: 'cors' });
       if (r.ok) await cache.put(URL_CHART, r);
